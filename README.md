@@ -70,7 +70,9 @@ Any agent that discovers `<source>/<skill-id>/SKILL.md` works. The compatibility
 
 ```powershell
 git clone https://github.com/Superchileno/n8n-agent-skills.git
-Copy-Item -Recurse .\n8n-agent-skills\skills\* "$env:USERPROFILE\.config\opencode\skills\"
+$target = "$env:USERPROFILE\.config\opencode\skills"
+New-Item -ItemType Directory -Force $target | Out-Null
+Copy-Item -Recurse .\n8n-agent-skills\skills\* $target
 ```
 
 Copy only the directories you need if you prefer a smaller skill list — the agent sees each skill's description on every step.
