@@ -1,0 +1,33 @@
+# Secrets and local environment
+.env
+.env.*
+*.env
+cookies*.txt
+*.cookie
+*.pem
+*.key
+*.p12
+*.pfx
+
+# n8n workflow exports (may contain credentials, IDs and internal URLs)
+*.json
+!skills/**/*.json
+
+# Local notes that must never be published
+AGENTS.md
+server-info.md
+CLAUDE.md
+.local/
+private/
+
+# Node / tooling
+node_modules/
+package-lock.json
+
+# OS and editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.log

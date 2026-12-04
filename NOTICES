@@ -1,0 +1,97 @@
+NOTICES
+
+n8n-agent-skills
+A public, sanitized redistribution of a subset of the n8n-mcp-skills pack.
+This repository contains no credentials, customer data, or internal
+infrastructure details. All examples use reserved/generic placeholders
+(example.com, localhost, RFC 1918 ranges).
+
+------------------------------------------------------------------------
+Upstream pack
+------------------------------------------------------------------------
+
+n8n-mcp-skills
+Copyright (c) Romuald Członkowski (AiAdvisors)
+Licensed under the MIT License (see LICENSE).
+
+This repository redistributes 7 of the 14 skills from that pack:
+n8n-ai-integration, n8n-code-javascript, n8n-deployment,
+n8n-expression-syntax, n8n-node-configuration, n8n-validation-expert and
+n8n-workflow-patterns. Hook scripts, plugin manifests, evaluations and the
+remaining skills are not included; see the upstream repository for those:
+
+  https://github.com/czlonkowski/n8n-skills
+
+------------------------------------------------------------------------
+Content adapted by the upstream pack from n8n-io/skills
+------------------------------------------------------------------------
+
+This product includes software and documentation adapted from:
+
+  n8n-io/skills
+  https://github.com/n8n-io/skills
+  Copyright n8n GmbH and contributors
+  Licensed under the Apache License, Version 2.0
+  https://www.apache.org/licenses/LICENSE-2.0
+
+A copy of the Apache License 2.0 is included at NOTICES-APACHE-2.0.txt.
+
+The following files are adapted from n8n-io/skills, retargeted for the
+community n8n-mcp MCP server (different tool names, parameter paths, and
+node-type forms), with reminder text rewritten to reference this pack's
+skills and the marker/cache directories changed to a distinct namespace:
+
+  hooks/hooks.json
+  hooks/session-start.sh
+  hooks/pre-tool-use/_emit.sh
+  hooks/pre-tool-use/get-node.sh
+  hooks/pre-tool-use/create-workflow.sh
+  hooks/pre-tool-use/update-workflow.sh
+  hooks/pre-tool-use/validate-workflow.sh
+  hooks/pre-tool-use/test-workflow.sh
+  hooks/pre-tool-use/instances.sh
+  hooks/pre-tool-use/manage-credentials.sh
+  hooks/post-tool-use/validate-workflow.sh
+
+Notable changes from upstream:
+  - Hooks match the n8n-mcp tool names (get_node, validate_workflow,
+    n8n_create_workflow, n8n_update_partial_workflow, n8n_validate_workflow,
+    n8n_test_workflow) instead of the first-party MCP names.
+  - The PreToolUse get_node hook reads a single SHORT-form nodeType; the
+    PostToolUse validate hook parses workflow JSON node types (LONG form)
+    rather than grepping SDK source code.
+  - The upstream execute_workflow hook was dropped (no such tool on this
+    server) and its error-handling reminder folded into the test_workflow hook.
+  - PreToolUse hooks for n8n_instances and n8n_manage_credentials were added
+    (original to this pack, reusing the adapted _emit.sh one-shot pattern) to
+    surface the multi-instance and credential-discipline guidance.
+
+The skills/using-n8n-mcp-skills router borrows the document *structure* of
+the upstream using-n8n-skills meta-skill; its prose is original to this
+repository.
+
+The n8n-mcp-skills pack as a whole is licensed under the MIT License (see
+LICENSE). The adapted content above is included in compliance with Apache
+License 2.0, Section 4. No attribution notices are placed inside
+agent-facing skill content (SKILL.md or reference files); attribution lives
+here, in README.md, and in the header comments of the adapted hook scripts.
+
+------------------------------------------------------------------------
+n8n official documentation
+------------------------------------------------------------------------
+
+The skills summarize, reorganize and paraphrase material from the official
+n8n documentation:
+
+  n8n docs            https://docs.n8n.io/
+  n8n docs source     https://github.com/n8n-io/n8n-docs
+  Copyright n8n GmbH and contributors
+  Licensed under the Apache License, Version 2.0, with the Commons Clause
+  License Condition v1.0 (the "Sell" restriction).
+
+Documentation links in the skills point back to the canonical pages on
+docs.n8n.io. If you reuse or redistribute this material, keep this notice
+and the Apache 2.0 / Commons Clause terms in mind.
+
+"n8n" is a trademark of n8n GmbH. This is an unofficial, community
+project and is not endorsed by or affiliated with n8n GmbH.
